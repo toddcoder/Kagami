@@ -7,7 +7,7 @@ namespace Kagami.Library.Parsers.Expressions;
 
 public partial class TryParser : EndingInExpressionParser
 {
-   public TryParser(ExpressionBuilder builder, ExpressionFlags flags = ExpressionFlags.Standard) : base(builder, flags)
+   public TryParser(ExpressionBuilder builder, ExpressionFlags flags = ExpressionFlags.OmitElvis) : base(builder, flags)
    {
    }
 

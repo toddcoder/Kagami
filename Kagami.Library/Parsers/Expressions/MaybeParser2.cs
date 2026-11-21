@@ -19,7 +19,7 @@ public partial class MaybeParser2 : SymbolParser
    {
       state.Colorize(tokens, Color.Whitespace, Color.Operator);
 
-      var flags = builder.Flags | ExpressionFlags.OmitMaybe;
+      var flags = builder.Flags | ExpressionFlags.OmitMaybe | ExpressionFlags.OmitElvis;
       var _expression = getExpression(state, flags);
       if (_expression is (true, var expression))
       {

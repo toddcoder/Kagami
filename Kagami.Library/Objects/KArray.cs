@@ -416,12 +416,17 @@ public class KArray : IObject, IObjectCompare, IComparable<KArray>, IEquatable<K
 
    public virtual IObject Append(IObject obj)
    {
-      requireToBeUnlocked(this, "<<");
       throwIfSelf(obj);
       assertIncomingValueIsEquivalent(obj);
-      list.Add(obj);
-
-      return this;
+      if (IsLocked)
+      {
+         return new KArray([.. list, obj]) { TypeConstraint = _typeConstraint, IsLocked = IsLocked };
+      }
+      else
+      {
+         list.Add(obj);
+         return this;
+      }
    }
 
    public virtual IObject Push(IObject obj)
@@ -523,7 +528,7 @@ public class KArray : IObject, IObjectCompare, IComparable<KArray>, IEquatable<K
          .. kArray.list
       ];
 
-      return new KArray(newList) { TypeConstraint = _typeConstraint };
+      return new KArray(newList) { TypeConstraint = _typeConstraint, IsLocked = IsLocked };
    }
 
    public IObject Pop()

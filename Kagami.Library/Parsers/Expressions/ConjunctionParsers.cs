@@ -36,7 +36,12 @@ public class ConjunctionParsers(ExpressionBuilder builder) : MultiParser
          }
 
          yield return new ImplicitCollectionExpressionParser(builder);
-         yield return new DefaultToParser(builder);
+
+         if (!builder.Flags[ExpressionFlags.OmitElvis])
+         {
+            yield return new DefaultToParser(builder);
+         }
+
          yield return new PipeToFieldParser(builder);
       }
    }

@@ -26,5 +26,6 @@ public enum ExpressionFlags
    OmitLambda = 524288,
    InSubExpression = 1048576,
    OmitWhileUntil = 2097152,
-   OmitFollowingBlock = 4194304
+   OmitFollowingBlock = 4194304,
+   OmitElvis = 8388608
 }
