@@ -67,7 +67,11 @@ public class ValuesParser : MultiParser
          {
             yield return new InitializeParser(builder);
 
-            if (!builder.Flags[ExpressionFlags.Comparisand])
+            if (builder.Flags[ExpressionFlags.Comparisand])
+            {
+               yield return new InlinePatternParser(builder);
+            }
+            else
             {
                //yield return new DslInvokeParser(builder);
                yield return new InvokeParser(builder);

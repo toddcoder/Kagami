@@ -1,0 +1,11 @@
+odd
+even
+odd
+even
+odd
+even
+odd
+even
+odd
+even
+lit collection | LazyIterator
