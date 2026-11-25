@@ -349,6 +349,20 @@ public static class ParserFunctions
       }
    }
 
+   public static Optional<Block> getThrowExpressionBlock(ParseState state)
+   {
+      var _expression = getExpression(state, ExpressionFlags.Standard);
+      if (_expression is (true, var expression))
+      {
+         var throwSymbol = new ThrowSymbol(expression);
+         return new Block(throwSymbol, nil);
+      }
+      else
+      {
+         return _expression.Exception;
+      }
+   }
+
    public static Optional<Block> getSingleLineBlock(ParseState state)
    {
       var _expression = getExpression(state, ExpressionFlags.Standard);
@@ -1294,6 +1308,10 @@ public static class ParserFunctions
          else if (state.Scan(@"^(\s+)(return)(\s+)", Color.Whitespace, Color.Keyword, Color.Whitespace))
          {
             return getSingleLineBlock(state, _typeConstraint);
+         }
+         else if (state.Scan(@"^(\s+)(throw)(\s+)", Color.Whitespace, Color.Keyword, Color.Whitespace))
+         {
+            return getThrowExpressionBlock(state);
          }
          else
          {
