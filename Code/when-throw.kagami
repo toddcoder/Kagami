@@ -1,0 +1,15 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+fn match stringToBoolean(x string) bool {
+	|"True", "true" return true
+	|"False", "false" return false
+	|_ throw f"$x?"
+}
+
+let res = try stringToBoolean("?")
+if res {
+	println res
+}
+else {
+	println res
+}

@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Globalization;
+using System.Numerics;
 using Core.Collections;
 using Core.Matching;
 using Kagami.Library.Invokables;
@@ -1565,7 +1566,7 @@ public static class ParserFunctions
 
          case "f":
          {
-            if (double.TryParse(source, out var real))
+            if (double.TryParse(source, CultureInfo.CurrentCulture, out var real))
             {
                builder.Add(new FloatSymbol(real));
                return unit;
@@ -1577,7 +1578,7 @@ public static class ParserFunctions
          }
          case "d":
          {
-            if (decimal.TryParse(source, out var decimalValue))
+            if (decimal.TryParse(source, NumberStyles.Number, CultureInfo.CurrentCulture, out var decimalValue))
             {
                builder.Add(new DecimalSymbol(decimalValue));
                return unit;
