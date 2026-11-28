@@ -73,6 +73,8 @@ public interface IIterator : IEquivalentClass
 
    IObject If(Regex regex);
 
+   IObject If();
+
    IObject IfNot(Lambda predicate);
 
    IObject IfNot(Regex regex);

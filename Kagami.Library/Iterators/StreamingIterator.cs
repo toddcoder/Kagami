@@ -228,6 +228,8 @@ public class StreamingIterator(IIterator iterator) : IObject, IIterator
 
    public IObject If(Regex regex) => copy(new StreamingIfRegex(regex));
 
+   public IObject If() => copy(new StreamingIfMonadAction());
+
    public IObject IfNot(Lambda predicate) => copy(new StreamingIfNot(predicate));
 
    public IObject IfNot(Regex regex) => copy(new StreamingIfNotRegex(regex));

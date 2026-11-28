@@ -456,6 +456,7 @@ public abstract class BaseClass : IEquatable<BaseClass>
       registerIterMessage("flatMap(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.FlatMap(l)));
       registerIterMessage("if(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.If(l)));
       registerIterMessage("if(_<Regex>)", (obj, message) => iteratorFunc<Regex>(obj, message, (i, r) => i.If(r)));
+      registerIterMessage("if()", (obj, _) => iteratorFunc(obj, i => i.If()));
       registerIterMessage("mapAll(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.MapAll(l)));
       registerIterMessage("mapIf(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.MapIf(l)));
       registerIterMessage("ifNot(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.IfNot(l)));

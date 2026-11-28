@@ -373,6 +373,29 @@ public class Iterator : IObject, IIterator
 
    public IObject If(Regex regex) => collectionClass.Revert(List().Where(value => regex.Matches(value.AsString).IsTrue), _typeConstraint);
 
+   public IObject If()
+   {
+      return collectionClass.Revert(enumerable(), nil);
+
+      IEnumerable<IObject> enumerable()
+      {
+         foreach (var obj in List())
+         {
+            switch (obj)
+            {
+               case Some some:
+                  yield return some.Value;
+
+                  break;
+               case Success success:
+                  yield return success.Value;
+
+                  break;
+            }
+         }
+      }
+   }
+
    public virtual IObject IfNot(Lambda predicate) =>
       collectionClass.Revert(List().Where(value => !predicate.Invoke(value).IsTrue), _typeConstraint);
 
