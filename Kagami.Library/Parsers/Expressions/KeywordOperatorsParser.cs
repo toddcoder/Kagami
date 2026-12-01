@@ -20,8 +20,8 @@ public partial class KeywordOperatorsParser : SymbolParser
    {
       var keyword = tokens[2].Text;
       if ((builder.Flags[ExpressionFlags.OmitRange] || builder.Flags[ExpressionFlags.InLambda]) && keyword != "div" && keyword != "divmod" &&
-          keyword != "min" && keyword != "max" && keyword != "to" && keyword != "till" && keyword != "dto" && keyword != "dtill" && keyword != "by" &&
-          keyword != "each" || builder.Flags[ExpressionFlags.OmitWhileUntil] && keyword is "while" or "until")
+          keyword != "min" && keyword != "max" && keyword != "to" && keyword != "till" && keyword != "dto" && keyword != "dtill" && keyword != "by" //&& keyword != "each"
+          || builder.Flags[ExpressionFlags.OmitWhileUntil] && keyword is "while" or "until")
       {
          return nil;
       }
