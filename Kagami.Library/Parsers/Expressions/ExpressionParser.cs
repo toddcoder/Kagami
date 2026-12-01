@@ -39,6 +39,12 @@ public class ExpressionParser : PatternlessParser
 
    protected static bool endOfLine(ParseState state)
    {
+      var _scanned = state.Scan(@"^(\s*)(_)((?:\r\n)+|\r+|\n+)", Color.Whitespace, Color.Structure, Color.Whitespace);
+      if (_scanned)
+      {
+         return false;
+      }
+
       var current = state.CurrentSource;
       return current.IsEmpty() || current.IsMatch("^ /s* '{'") || current.IsMatch("^ ((/r /n)+ | /r+ | /n+ |$)");
    }
