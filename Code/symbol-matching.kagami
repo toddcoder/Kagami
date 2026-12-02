@@ -1,9 +1,9 @@
-﻿open sys
-open math
+﻿#pragma ALLOW_PRINT_STATEMENT true
 
-#pragma ALLOW_PRINT_STATEMENT true
+literal pi = math.pi
+literal e = math.e
 
-match e {
-	|*pi => println $"strange math? Pi = $pi"
-	|*e => println $"e = $e"
+match math.e {
+	|pi => println $"strange math? Pi = $math.pi"
+	|e => println $"e = $math.e"
 }
