@@ -22,7 +22,10 @@ public class ImportPackage : Operation
 
    protected string packageName;
 
-   public ImportPackage(string packageName) => this.packageName = packageName;
+   public ImportPackage(string packageName)
+   {
+      this.packageName = packageName;
+   }
 
    public override Optional<IObject> Execute(Machine machine)
    {

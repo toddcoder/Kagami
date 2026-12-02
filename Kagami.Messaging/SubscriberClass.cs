@@ -29,7 +29,7 @@ public class SubscriberClass : BaseClass
          s.Resume();
          return s;
       }));
-      registerMessage("[](_,_<Lambda>)=", (obj, msg) => function<Subscriber, IObject, Lambda>(obj, msg, (s, topic, handler) =>
+      registerMessage("[]=(_,_<Lambda>)", (obj, msg) => function<Subscriber, IObject, Lambda>(obj, msg, (s, topic, handler) =>
       {
          s.SetHandler(topic, handler);
          return s;
