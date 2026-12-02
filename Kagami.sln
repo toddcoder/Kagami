@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36121.58
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kagami.Library", "Kagami.Library\Kagami.Library.csproj", "{BBF33B73-9D27-4CB7-AC3F-DF39B9A566B1}"
 EndProject
@@ -24,6 +24,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		mirror.png = mirror.png
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kagami.Messaging", "Kagami.Messaging\Kagami.Messaging.csproj", "{D746D0B2-1904-44F5-AEE8-526EA744B2A9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -67,6 +69,10 @@ Global
 		{78807DC2-AEC8-4DF2-BD0F-CE8363EDBF33}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{78807DC2-AEC8-4DF2-BD0F-CE8363EDBF33}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{78807DC2-AEC8-4DF2-BD0F-CE8363EDBF33}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D746D0B2-1904-44F5-AEE8-526EA744B2A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D746D0B2-1904-44F5-AEE8-526EA744B2A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D746D0B2-1904-44F5-AEE8-526EA744B2A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D746D0B2-1904-44F5-AEE8-526EA744B2A9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
