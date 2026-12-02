@@ -8,9 +8,12 @@ namespace Kagami.Library.Packages;
 public abstract class Package : IObject
 {
    protected Fields fields;
-   protected bool typesLoaded = false;
+   protected bool typesLoaded;
 
-   public Package() => fields = new Fields();
+   public Package()
+   {
+      fields = new Fields();
+   }
 
    public Fields Fields => fields;
 
