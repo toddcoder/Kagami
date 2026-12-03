@@ -6,7 +6,6 @@ namespace Kagami.Library.Objects;
 public class Publisher(string name) : IObject
 {
    protected static Memo<string, Hash<Guid, Subscriber>> subscribers = new Memo<string, Hash<Guid, Subscriber>>.Function(_ => []);
-   public static StringHash<Publisher> publishers = [];
 
    public string ClassName => "Publisher";
 
@@ -25,8 +24,6 @@ public class Publisher(string name) : IObject
    public Guid Id { get; init; } = Guid.NewGuid();
 
    public string Name => name;
-
-   public void Register() => publishers[name] = this;
 
    public Subscriber AddSubscriber()
    {
@@ -53,5 +50,11 @@ public class Publisher(string name) : IObject
       }
 
       return new Dictionary(results);
+   }
+
+   public IObject Uninitialize()
+   {
+      subscribers[name].Clear();
+      return KUnit.Value;
    }
 }

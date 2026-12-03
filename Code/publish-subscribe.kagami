@@ -1,0 +1,23 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+using let publisher = !!multi {
+	let subscriber = publisher&
+	let id = subscriber.objId
+
+	subscriber << p -> {
+		match p {
+			|('+', x, y) return x + y
+			|('*', x, y) return x * y
+			|_ return -1
+		}
+	}
+
+	let res = publisher << ('*', 21, 2)
+	let value = res[id]
+	if value {
+		println value
+	}
+	else {
+		println "not found!"
+	}
+}

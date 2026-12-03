@@ -75,7 +75,6 @@ public class StatementsParser : MultiParser
          yield return new AutoPropertyParser();
          yield return new SubtypeParser();
          yield return new AssignToNewFieldParser();
-         //yield return new LazyAssignParser();
          yield return new ExtensionParser();
          yield return new DefAssignParser();
          yield return new DataTypeParser();
@@ -90,6 +89,7 @@ public class StatementsParser : MultiParser
          yield return new AssignToFieldParser();
          yield return new PassParser();
          yield return new CoverParser();
+         yield return new UsingParser();
          yield return new ExpressionStatementParser(ReturnExpression, TypeConstraint);
       }
    }

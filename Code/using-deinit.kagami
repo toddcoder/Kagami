@@ -1,0 +1,17 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+class Robot(name string) {
+	++Robot.count
+	uninit
+	{
+		--Robot.count
+		println Robot.count
+	}
+}
+static {
+	var count = 0
+}
+
+using let robot = Robot("Bob") {
+	println Robot.count
+}
