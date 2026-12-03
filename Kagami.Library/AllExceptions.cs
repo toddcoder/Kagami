@@ -339,4 +339,8 @@ public static class AllExceptions
    public static string messageObjectIsNotLockable(IObject obj) => $"{obj.Image} is not lockable";
 
    public static Exception objectIsNotLockable(IObject obj) => fail(messageObjectIsNotLockable(obj));
+
+   public static string messageHandlerNotSet() => "Handler not set for subscriber";
+
+   public static Exception handlerNotSet() => fail(messageHandlerNotSet());
 }

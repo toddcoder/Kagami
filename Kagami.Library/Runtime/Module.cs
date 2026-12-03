@@ -153,6 +153,8 @@ public class Module
       "ProtocolWrapper" => new ProtocolWrapperClass(),
       "Cover" => new CoverClass(),
       "Statistics" => new StatisticsClass(),
+      "Publisher" => new PublisherClass(),
+      "Subscriber" => new SubscriberClass(),
       _ => nil
    };
 
