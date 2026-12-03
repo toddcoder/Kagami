@@ -4,7 +4,7 @@ using let publisher = !!multi {
 	let subscriber = publisher&
 	let id = subscriber.objId
 
-	subscriber << p -> {
+	subscriber ! p -> {
 		match p {
 			|('+', x, y) return x + y
 			|('*', x, y) return x * y
@@ -12,7 +12,7 @@ using let publisher = !!multi {
 		}
 	}
 
-	let res = publisher << ('*', 21, 2)
+	let res = publisher ! ('*', 21, 2)
 	let value = res[id]
 	if value {
 		println value

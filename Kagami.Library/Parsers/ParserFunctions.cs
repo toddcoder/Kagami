@@ -2061,6 +2061,9 @@ public static class ParserFunctions
          case "!!":
             _symbol = new Junction2Symbol(JunctionType.None);
             break;
+         case "!":
+            _symbol = new SendBinaryMessageSymbol("action(_)", Precedence.ChainedOperator);
+            break;
       }
 
       return _symbol;

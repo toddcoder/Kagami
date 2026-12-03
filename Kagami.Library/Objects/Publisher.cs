@@ -5,7 +5,7 @@ namespace Kagami.Library.Objects;
 
 public class Publisher(string name) : IObject
 {
-   protected static Memo<string, Hash<Guid, Subscriber>> subscribers = new Memo<string, Hash<Guid, Subscriber>>.Function(_ => []);
+   public static Memo<string, Hash<Guid, Subscriber>> subscribers = new Memo<string, Hash<Guid, Subscriber>>.Function(_ => []);
 
    public string ClassName => "Publisher";
 

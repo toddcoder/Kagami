@@ -51,4 +51,10 @@ public class Subscriber(string name) : IObject
          throw handlerNotSet();
       }
    }
+
+   public IObject Deinitialize()
+   {
+      Publisher.subscribers[name].Remove(Id);
+      return KUnit.Value;
+   }
 }
