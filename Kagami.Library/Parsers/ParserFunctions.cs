@@ -464,76 +464,6 @@ public static class ParserFunctions
       return openParameters();
    }
 
-   public static Optional<Parameters> getBlockParameters(ParseState state)
-   {
-      var _scanned = state.Scan(@"^(\|)", Color.Lambda);
-      if (_scanned)
-      {
-         return new Parameters();
-      }
-      else if (_scanned.Exception is (true, var exception))
-      {
-         return exception;
-      }
-
-      List<Parameter> parameters = [];
-      var defaultRequired = false;
-      var continuing = true;
-
-      while (state.More && continuing)
-      {
-         var _parameter = getParameter(state, defaultRequired);
-         if (_parameter is (true, var parameter))
-         {
-            if (parameter.DefaultValue)
-            {
-               defaultRequired = true;
-            }
-
-            parameters.Add(parameter);
-            if (parameter.Variadic)
-            {
-               continuing = false;
-            }
-         }
-         else
-         {
-            return _parameter.Exception;
-         }
-
-         var _next = state.Scan(@"^(\s*)([,\|])", (g, i) => i switch
-         {
-            1 => Color.Whitespace,
-            2 when g.Value.Contains(',') => Color.Structure,
-            2 => Color.Lambda,
-            _ => Color.Whitespace
-         });
-         if (_next is (true, var next))
-         {
-            if (next.EndsWith('|'))
-            {
-               return new Parameters([.. parameters]);
-            }
-         }
-         else
-         {
-            return _next.Exception;
-         }
-
-         if (!continuing)
-         {
-            return fail("There can be no parameters after a variadic parameter");
-         }
-      }
-
-      return openParameters();
-   }
-
-   private static Expression getSingleton(Expression expression)
-   {
-      return new Expression(new LazyAssignSymbol(expression));
-   }
-
    public static Optional<Expression[]> getArguments(ParseState state, Bits32<ExpressionFlags> flags)
    {
       var _scanned = state.Scan(@"^([\)\]\}])", Color.CloseParenthesis);
@@ -554,15 +484,9 @@ public static class ParserFunctions
          Bits32<ExpressionFlags> newFlags = flags | ExpressionFlags.InArgument;
          newFlags[ExpressionFlags.InSubExpression] = false;
          newFlags[ExpressionFlags.OmitComma] = true;
-         //bool isLazy = state.Scan(@"^(\s*)(lazy)\b", Color.Whitespace, Color.Keyword);
          var _expression = getExpression(state, newFlags);
          if (_expression is (true, var expression))
          {
-            /*if (isLazy)
-            {
-               expression = getSingleton(expression);
-            }*/
-
             arguments.Add(expression);
             var _next = state.Scan(@"^(\s*)([,\)\]\}])", Color.Whitespace, Color.CloseParenthesis);
             if (_next is (true, var next))

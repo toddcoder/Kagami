@@ -875,6 +875,25 @@ public readonly struct KString : IObject, IComparable<KString>, IEquatable<KStri
       }
    }
 
+   public IObject this[KChar needle]
+   {
+      get
+      {
+         if (Module.TagExists(needle, "global"))
+         {
+            var indexes = value.FindAll(needle.Value);
+            IObject[] indexList = [.. indexes.Select(i => (Int)i)];
+
+            return new KArray(indexList);
+         }
+         else
+         {
+            var _index = value.Find(needle.Value);
+            return someOf(_index.Map(Objects.Int.IntObject));
+         }
+      }
+   }
+
    public Selector Selector => value;
 
    public KArray ThreePart(IObject criterion, bool fromRight)

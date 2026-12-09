@@ -474,6 +474,48 @@ public class MutString : IObject, IComparable<MutString>, IEquatable<MutString>,
       }
    }
 
+   public IObject this[KChar needle]
+   {
+      get
+      {
+         if (Module.TagExists(needle, "global"))
+         {
+            var indexes = mutable.ToString().FindAll(needle.Value);
+            IObject[] indexList = [.. indexes.Select(i => (Int)i)];
+
+            return new KArray(indexList);
+         }
+         else
+         {
+            var _index = mutable.ToString().Find(needle.Value);
+            return someOf(_index.Map(Int.IntObject));
+         }
+      }
+      set
+      {
+         if (Module.TagExists(value, "global"))
+         {
+            Slicer slicer = mutable.ToString();
+            var indexes = mutable.ToString().FindAll(needle.Value);
+            foreach (var index in indexes)
+            {
+               slicer[index, 1] = value.AsString;
+            }
+
+            mutable = new StringBuilder(slicer.ToString());
+         }
+         else
+         {
+            var _index = mutable.ToString().Find(needle.Value);
+            if (_index is (true, var index))
+            {
+               mutable.Remove(index, 1);
+               mutable.Insert(index, value.AsString);
+            }
+         }
+      }
+   }
+
    public IObject SetString(int index, string value)
    {
       index = wrapIndex(index, mutable.Length);

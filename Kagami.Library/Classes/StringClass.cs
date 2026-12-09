@@ -168,7 +168,16 @@ public class StringClass : BaseClass, ICollectionClass
          function<KString, KString, KString>(obj, msg, (s, f, t) => s.Mapping(f.Value, t.Value));
       messages["compare(_<String>)"] = (obj, msg) => function<KString, KString>(obj, msg, (s1, s2) => s1.CompareI(s2));
       messages["[](_<String>)"] = (obj, msg) => function<KString, KString>(obj, msg, (s, needle) => s[needle]);
+      messages["[](_<Char>)"] = (obj, msg) => function<KString, KChar>(obj, msg, (s, needle) => s[needle]);
       messages["[]=(_<String>,_<String>)"] = (obj, msg) => function<KString, KString, KString>(obj, msg, (s, needle, v) =>
+      {
+         var mstring = new MutString(s.Value)
+         {
+            [needle] = v
+         };
+         return mstring;
+      });
+      messages["[]=(_<Char>,_<Char>)"] = (obj, msg) => function<KString, KChar, KChar>(obj, msg, (s, needle, v) =>
       {
          var mstring = new MutString(s.Value)
          {
