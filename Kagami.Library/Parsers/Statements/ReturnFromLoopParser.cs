@@ -9,8 +9,6 @@ namespace Kagami.Library.Parsers.Statements;
 
 public partial class ReturnFromLoopParser : StatementParser
 {
-   //public override string Pattern => "^ /'return' /b";
-
    [GeneratedRegex(@"^(return)\b")]
    public override partial Regex Regex();
 

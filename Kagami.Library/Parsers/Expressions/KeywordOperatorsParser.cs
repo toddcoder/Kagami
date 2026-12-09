@@ -13,7 +13,7 @@ public partial class KeywordOperatorsParser : SymbolParser
 
    [GeneratedRegex(@"^(\s+)(if|map|flatmap|join|sort|foldl|foldr|fold|all|any|none|one|zip|Z|skip|take|while|until|min|max" +
       "|does|cross|each|approx|same|xor|union|intersect|diff|symdiff|subsetof|supersetof|accum|overlaps|to|upto|downto|" +
-      @"downupto|by|range|peek|first|last|collect|partition)(\s+)")]
+      @"downupto|by|range|peek|first|last|collect|partition|span)(\s+)")]
    public override partial Regex Regex();
 
    public override Optional<Unit> Parse(ParseState state, Token[] tokens, ExpressionBuilder builder)
@@ -43,6 +43,7 @@ public partial class KeywordOperatorsParser : SymbolParser
                case "zip":
                case "each":
                case "partition":
+               case "span":
                   builder.Add(new SendBinaryMessageSymbol($"{keyword}(_)", Precedence.ChainedOperator));
                   break;
                case "flatmap":

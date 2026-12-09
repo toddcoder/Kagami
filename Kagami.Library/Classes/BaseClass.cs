@@ -532,8 +532,8 @@ public abstract class BaseClass : IEquatable<BaseClass>
       registerIterMessage("//(_<Int>)", (obj, message) => iteratorFunc<Int>(obj, message, (i, j) => i.Window(j.Value)));
       registerIterMessage("unique()", (obj, _) => iteratorFunc(obj, i => i.Unique()));
       registerIterMessage("unique(_<Lambda>)", (obj, msg) => iteratorFunc<Lambda>(obj, msg, (i, l) => i.Unique(l)));
-      registerIterMessage("span".Selector("_<Lambda>"), (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.Span(l)));
-      registerIterMessage("span".Selector("_<Int>"), (obj, message) => iteratorFunc<Int>(obj, message, (i, j) => i.Span(j.Value)));
+      registerIterMessage("span(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.Span(l)));
+      registerIterMessage("span(_<Int>)", (obj, message) => iteratorFunc<Int>(obj, message, (i, j) => i.Span(j.Value)));
       registerIterMessage("shuffle()", (obj, _) => iteratorFunc(obj, i => i.Shuffle()));
       registerIterMessage("array()", (obj, _) => iteratorFunc(obj, i => i.ToArray()));
       registerIterMessage("list()", (obj, _) => iteratorFunc(obj, i => i.ToList()));
