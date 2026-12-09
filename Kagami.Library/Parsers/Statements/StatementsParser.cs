@@ -33,8 +33,6 @@ public class StatementsParser : MultiParser
          yield return new PatternsParser();
          yield return new PatternParser();
          yield return new ConvertParser();
-         //yield return new ConditionalAssignParser();
-         //yield return new ConditionalWhileParser();
          yield return new IfParser();
          yield return new WhenStatementParser();
          yield return new RequireParser();
@@ -67,7 +65,7 @@ public class StatementsParser : MultiParser
          yield return new MutatorParser();
          yield return new AssignFromBlockParser();
          yield return new AssignFromLoopParser();
-         yield return new WhenAssignParser();
+         //yield return new WhenAssignParser();
          yield return new LetMatchFunctionParser();
          yield return new LetFunctionParser();
          yield return new DefParser();
@@ -75,6 +73,7 @@ public class StatementsParser : MultiParser
          yield return new AutoPropertyParser();
          yield return new SubtypeParser();
          yield return new AssignToNewFieldParser();
+         yield return new WhenAssignParser();
          yield return new ExtensionParser();
          yield return new DefAssignParser();
          yield return new DataTypeParser();

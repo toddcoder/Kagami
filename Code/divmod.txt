@@ -3,4 +3,4 @@ The change is:
 0 Dimes
 0 Nickels
 3 Cents
-"3 Cents" | String
+3, "Cents" | Sequence

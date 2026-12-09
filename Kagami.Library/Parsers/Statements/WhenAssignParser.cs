@@ -9,13 +9,13 @@ namespace Kagami.Library.Parsers.Statements;
 
 public partial class WhenAssignParser : StatementParser
 {
-   [GeneratedRegex(@"^(\s*)(\|)")]
+   [GeneratedRegex($@"^(\s*){REGEX_HIDDEN}{REGEX_OVERRIDE}{REGEX_PARAM}(let)(\s+)")]
    public override partial Regex Regex();
 
    public override Optional<Unit> ParseStatement(ParseState state, Token[] tokens)
    {
       state.BeginTransaction();
-      state.Colorize(tokens, Color.Whitespace, Color.Operator);
+      state.Colorize(tokens, Color.Whitespace, Color.Keyword, Color.Keyword, Color.Keyword, Color.Keyword, Color.Whitespace);
 
       var not = state.NotKeyword();
 

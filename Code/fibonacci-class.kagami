@@ -6,7 +6,7 @@ class Fib(max) {
 	fn next(i) {
 		var fib = a
 		if fib > max return nil
-		| (use a, use b) = (b, a + b)
+		let (use a, use b) = (b, a + b)
 		return ?fib
 	}
 }

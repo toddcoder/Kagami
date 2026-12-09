@@ -11,7 +11,7 @@ namespace Kagami.Library.Parsers.Statements;
 
 public partial class LetFunctionParser : StatementParser
 {
-   [GeneratedRegex(@$"^(\s*)(let)(\s+)({REGEX_FUNCTION_NAME})(\()")]
+   [GeneratedRegex(@$"^(\s*)(let)(\s+)({REGEX_PARAMETER})(\()")]
    public override partial Regex Regex();
 
    public override Optional<Unit> ParseStatement(ParseState state, Token[] tokens)

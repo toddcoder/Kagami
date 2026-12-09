@@ -1,7 +1,7 @@
 ﻿open sys
 
 fn fullNameToString(x) {
-	| (first, second) = x
+	let (first, second) = x
 	return first + " " + second
 }
 

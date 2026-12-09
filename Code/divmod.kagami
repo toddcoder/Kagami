@@ -1,15 +1,15 @@
-﻿open sys
+﻿#pragma ALLOW_PRINT_STATEMENT true
 
 var totalPrice = 22
 var change = 100 - totalPrice
 
-| (quarters, use change) = change /% 25
-| (dimes, use change) = change /% 10
-| (nickels, use change) = change /% 5
+let (quarters, use change) = change /% 25
+let (dimes, use change) = change /% 10
+let (nickels, use change) = change /% 5
 var cents = change
 
-println("The change is:")
-println(quarters, "Quarters")
-println(dimes, "Dimes")
-println(nickels, "Nickels")
-println(cents, "Cents")
+println "The change is:"
+println quarters, "Quarters"
+println dimes, "Dimes"
+println nickels, "Nickels"
+println cents, "Cents"
