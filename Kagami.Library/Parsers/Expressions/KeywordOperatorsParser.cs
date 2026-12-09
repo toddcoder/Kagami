@@ -12,15 +12,15 @@ public partial class KeywordOperatorsParser : SymbolParser
    }
 
    [GeneratedRegex(@"^(\s+)(if|map|flatmap|join|sort|foldl|foldr|fold|all|any|none|one|zip|Z|skip|take|while|until|min|max" +
-      "|does|cross|each|approx|same|xor|union|intersect|diff|symdiff|subsetof|supersetof|accum|overlaps|to|till|downto|" +
-      @"downtill|dto|dtill|by|range|peek|first|last|collect|partition)(\s+)")]
+      "|does|cross|each|approx|same|xor|union|intersect|diff|symdiff|subsetof|supersetof|accum|overlaps|to|upto|downto|" +
+      @"downupto|by|range|peek|first|last|collect|partition)(\s+)")]
    public override partial Regex Regex();
 
    public override Optional<Unit> Parse(ParseState state, Token[] tokens, ExpressionBuilder builder)
    {
       var keyword = tokens[2].Text;
       if ((builder.Flags[ExpressionFlags.OmitRange] || builder.Flags[ExpressionFlags.InLambda]) && keyword != "div" && keyword != "divmod" &&
-          keyword != "min" && keyword != "max" && keyword != "to" && keyword != "till" && keyword != "dto" && keyword != "dtill" && keyword != "by" //&& keyword != "each"
+          keyword != "min" && keyword != "max" && keyword != "to" && keyword != "upto" && keyword != "by"
           || builder.Flags[ExpressionFlags.OmitWhileUntil] && keyword is "while" or "until")
       {
          return nil;
@@ -123,13 +123,13 @@ public partial class KeywordOperatorsParser : SymbolParser
                case "to":
                   builder.Add(new RangeSymbol(true, false));
                   break;
-               case "till":
+               case "upto":
                   builder.Add(new RangeSymbol(false, false));
                   break;
-               case "downto" or "dto":
+               case "downto":
                   builder.Add(new RangeSymbol(true, true));
                   break;
-               case "downtill" or "dtill":
+               case "downupto":
                   builder.Add(new RangeSymbol(false, true));
                   break;
                case "by":

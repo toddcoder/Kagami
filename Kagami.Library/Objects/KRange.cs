@@ -117,7 +117,7 @@ public struct KRange : IObject, ICollection
 
    private string stopImage(bool asString) => str(stopObj, asString);
 
-   private string inclusiveImage() => inclusive ? "to" : "till";
+   private string inclusiveImage() => inclusive ? "to" : "upto";
 
    private string incrementImage() => increment != 1 ? $"by {increment}" : "";
 
