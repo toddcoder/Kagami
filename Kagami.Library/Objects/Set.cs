@@ -49,6 +49,7 @@ public class Set : IObject, ICollection, IObjectCompare, IMutable, ITypedCollect
             set.Add(obj);
          }
       }
+
       list = [];
    }
 
@@ -215,7 +216,7 @@ public class Set : IObject, ICollection, IObjectCompare, IMutable, ITypedCollect
 
    public Set Union(Set other) => new(set.Union(other.set)) { TypeConstraint = TypeConstraint };
 
-   public Set Difference(Set other) => new((IObject[])[..set.Except(other.set)]) { TypeConstraint = TypeConstraint };
+   public Set Difference(Set other) => new((IObject[])[.. set.Except(other.set)]) { TypeConstraint = TypeConstraint };
 
    public Set Intersection(Set other) => new(set.Intersection(other.set)) { TypeConstraint = TypeConstraint };
 
@@ -227,6 +228,8 @@ public class Set : IObject, ICollection, IObjectCompare, IMutable, ITypedCollect
          return list[wrapIndex(index, set.Count)];
       }
    }
+
+   public KBoolean this[IObject obj] => In(obj);
 
    public IObject Clear()
    {
@@ -290,7 +293,7 @@ public class Set : IObject, ICollection, IObjectCompare, IMutable, ITypedCollect
 
    public IObject Concatenate(Set otherSet)
    {
-      IObject[] result = [.. set, ..otherSet.set];
+      IObject[] result = [.. set, .. otherSet.set];
       return new Set(result) { TypeConstraint = TypeConstraint };
    }
 

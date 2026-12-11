@@ -98,6 +98,48 @@ public class Pattern : IObject
 
             return true;
          }
+         case Some { Value: RegexMatch match }:
+         {
+            switch (match.Captures)
+            {
+               case KTuple kTuple:
+               {
+                  var length = kTuple.Length.Value.MinOf(arguments.Length);
+                  for (var i = 0; i < length; i++)
+                  {
+                     if (isPlaceholder(i))
+                     {
+                        bindings[getPlaceholder(i)] = kTuple[i];
+                     }
+                     else if (!getValue(i).Match(kTuple[i], bindings))
+                     {
+                        return false;
+                     }
+                  }
+
+                  return true;
+               }
+               case KArray array:
+               {
+                  var length = array.Length.Value.MinOf(arguments.Length);
+                  for (var i = 0; i < length; i++)
+                  {
+                     if (isPlaceholder(i))
+                     {
+                        bindings[getPlaceholder(i)] = array[i];
+                     }
+                     else if (!getValue(i).Match(array[i], bindings))
+                     {
+                        return false;
+                     }
+                  }
+
+                  return true;
+               }
+            }
+
+            break;
+         }
          case Some some:
          {
             if (isPlaceholder(0))

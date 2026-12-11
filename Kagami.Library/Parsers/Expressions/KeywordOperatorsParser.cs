@@ -46,7 +46,7 @@ public partial class KeywordOperatorsParser : SymbolParser
                case "span":
                   builder.Add(new SendBinaryMessageSymbol($"{keyword}(_)", Precedence.ChainedOperator));
                   break;
-               case "flatmap":
+               case "flatmap" when !builder.Flags[ExpressionFlags.InLambda]:
                   builder.Add(new SendBinaryMessageSymbol("flatMap(_)", Precedence.ChainedOperator));
                   break;
                case "sort":

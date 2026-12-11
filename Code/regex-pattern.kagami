@@ -1,0 +1,13 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+pattern Dec(input string) => input[${ /('-')? /(/d+) /('.' /d*)? }]
+
+match "-1.23" {
+	|Dec(sign, integerpart, decimalpart) => println $"[$sign][$integerpart][$decimalpart]"
+	|_ => println "no match"
+}
+
+let Dec(sign, integerpart, decimalpart) = "1.23"
+println ~sign
+println ~integerpart
+println ~decimalpart

@@ -28,7 +28,8 @@ public class SetClass : BaseClass, ICollectionClass
       messages["intersection(_)"] = (obj, msg) => function<Set, Set>(obj, msg, (s1, s2) => s1.Intersection(s2));
       messages["/(_)"] = (obj, msg) => function<Set, Set>(obj, msg, (s1, s2) => s1.XOr(s2));
       messages["symmetricDifference(_)"] = (obj, msg) => function<Set, Set>(obj, msg, (s1, s2) => s1.XOr(s2));
-      messages["[](_)"] = (obj, msg) => function<Set, Int>(obj, msg, (s, i) => s[i.Value]);
+      messages["[](_<Int>)"] = (obj, msg) => function<Set, Int>(obj, msg, (s, i) => s[i.Value]);
+      messages["[](_)"] = (obj, msg) => function<Set, IObject>(obj, msg, (s, o) => s[o]);
       messages["length".get()] = (obj, _) => function<Set>(obj, s => s.Length);
       messages["clear()"] = (obj, _) => function<Set>(obj, s => s.Clear());
       messages["classify(_)"] = (obj, msg) => function<Set, Lambda>(obj, msg, (s, l) => s.Classify(l));
