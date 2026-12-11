@@ -38,6 +38,7 @@ public class Convert : Operation
       conversions[("String", "Regex")] = s => Regex.FromString(s.AsString);
       conversions[("Rational", "Float")] = s => Float.FloatObject(((Rational)s).AsDouble());
       conversions[("Float", "Complex")] = f => Complex.ComplexObject((((Float)f).Value, 0.0));
+      conversions[("Int", "Long")] = i => Long.LongObject(((Int)i).AsInt32());
    }
 
    public override Optional<IObject> Execute(Machine machine)
