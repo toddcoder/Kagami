@@ -157,8 +157,6 @@ public partial class MultilineStringParser : SymbolParser
             }
          }
 
-         state.Move(1);
-         state.AddToken(index, length + 1, Color.String);
          builder.Add(new StringSymbol(stripWhitespace(text.ToString())));
 
          return unit;
