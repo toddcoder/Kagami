@@ -26,8 +26,6 @@ public partial class MultilineStringParser : SymbolParser
       state.Colorize(tokens, Color.Whitespace, Color.String, Color.String);
       var text = new StringBuilder();
       var escaped = false;
-      var index = state.Index;
-      var length = 0;
       var hex = false;
       var hexText = new StringBuilder();
 
@@ -133,7 +131,6 @@ public partial class MultilineStringParser : SymbolParser
                break;
          }
 
-         length++;
          state.Move(1);
       }
 
