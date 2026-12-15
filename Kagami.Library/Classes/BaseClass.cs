@@ -529,7 +529,7 @@ public abstract class BaseClass : IEquatable<BaseClass>
       registerIterMessage("sub(_<Int>,partial:_<Boolean>)",
          (obj, message) => iteratorFunc<Int, KBoolean>(obj, message, (i, j, b) => i.Sub(j.Value, b.Value)));
       registerIterMessage("window(_<Int>)", (obj, message) => iteratorFunc<Int>(obj, message, (i, j) => i.Window(j.Value)));
-      registerIterMessage("//(_<Int>)", (obj, message) => iteratorFunc<Int>(obj, message, (i, j) => i.Window(j.Value)));
+      //registerIterMessage("//(_<Int>)", (obj, message) => iteratorFunc<Int>(obj, message, (i, j) => i.Window(j.Value)));
       registerIterMessage("unique()", (obj, _) => iteratorFunc(obj, i => i.Unique()));
       registerIterMessage("unique(_<Lambda>)", (obj, msg) => iteratorFunc<Lambda>(obj, msg, (i, l) => i.Unique(l)));
       registerIterMessage("span(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.Span(l)));
@@ -604,6 +604,8 @@ public abstract class BaseClass : IEquatable<BaseClass>
       registerIterMessage("statistics()", (obj, _) => iteratorFunc(obj, i => (IObject)i.Statistics()));
       registerIterMessage("zipWithNext()", (obj, _) => iteratorFunc(obj, i => i.ZipWithNext()));
       registerIterMessage("zipWithNext(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.ZipWithNext(l)));
+      registerIterMessage("then(_)", (obj, message) => iteratorFunc<IObject>(obj, message, (i, c) => (IObject)i.Then((ICollection)c)));
+      registerIterMessage("action(_)", (obj, message) => iteratorFunc<IObject>(obj, message, (i, c) => (IObject)i.Then((ICollection)c)));
    }
 
    public void typedCollectionMessages()

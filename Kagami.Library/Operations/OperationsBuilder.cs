@@ -343,6 +343,8 @@ public class OperationsBuilder(ParseState state)
 
    public void GetIterator(bool lazy) => add(new GetIterator(lazy));
 
+   public void GetCycleIterator() => add(new GetCycleIterator());
+
    public void NewRange(bool inclusive, bool down) => add(new NewRange(inclusive, down));
 
    public void IsClass(string className, bool pop) => add(new IsClass(className, pop));

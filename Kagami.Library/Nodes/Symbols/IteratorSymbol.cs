@@ -7,12 +7,14 @@ public class IteratorSymbol : Symbol
    protected bool lazy;
    protected bool indexed;
    protected bool range;
+   protected bool cycle;
 
-   public IteratorSymbol(bool lazy, bool indexed, bool range)
+   public IteratorSymbol(bool lazy, bool indexed, bool range, bool cycle)
    {
       this.lazy = lazy;
       this.indexed = indexed;
       this.range = range;
+      this.cycle = cycle;
    }
 
    public override void Generate(OperationsBuilder builder)
@@ -28,6 +30,10 @@ public class IteratorSymbol : Symbol
       else if (range)
       {
          builder.SendMessage("range()", 0);
+      }
+      else if (cycle)
+      {
+         builder.GetCycleIterator();
       }
       else
       {
@@ -52,6 +58,10 @@ public class IteratorSymbol : Symbol
       else if (range)
       {
          return "rng";
+      }
+      else if (cycle)
+      {
+         return "cyc";
       }
       else
       {

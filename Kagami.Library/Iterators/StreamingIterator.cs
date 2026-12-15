@@ -505,5 +505,7 @@ public class StreamingIterator(IIterator iterator) : IObject, IIterator
 
    public IObject ZipWithNext(Lambda lambda) => terminate().ZipWithNext(lambda);
 
+   public IIterator Then(ICollection collection) => new NestedIterator(this, collection);
+
    public TypeConstraint EquivalentTypeConstraint() => Objects.TypeConstraint.FromList("Iterator");
 }

@@ -290,4 +290,6 @@ public interface IIterator : IEquivalentClass
    IObject ZipWithNext();
 
    IObject ZipWithNext(Lambda lambda);
+
+   IIterator Then(ICollection collection);
 }

@@ -1,0 +1,4 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+let it = 1 to 10 ! 1 to 10
+for (i, j) in it println i, j

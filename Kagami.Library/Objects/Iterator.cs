@@ -2220,6 +2220,8 @@ public class Iterator : IObject, IIterator
       return collectionClass.Revert(result, _typeConstraint);
    }
 
+   public IIterator Then(ICollection collection) => new NestedIterator(this, collection);
+
    protected static IEnumerable<IObject> applyAgainst(List<Lambda> lambdas, List<IObject> enumerable)
    {
       return lambdas.SelectMany(_ => enumerable, (lambda, item) => lambda.Invoke(item));
