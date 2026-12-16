@@ -478,6 +478,8 @@ public abstract class BaseClass : IEquatable<BaseClass>
       registerIterMessage("takeUntil(back:_<Boolean>,_<Lambda>)",
          (obj, message) => iteratorFunc<KBoolean, Lambda>(obj, message, (i, b, l) => i.TakeUntil(l, b.Value)));
       registerIterMessage("index(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.Index(l)));
+      registerIterMessage("index(back:_<Boolean>,_<Lambda>)",
+         (obj, message) => iteratorFunc<KBoolean, Lambda>(obj, message, (i, b, l) => i.Index(l, b.Value)));
       registerIterMessage("indexes(_<Lambda>)", (obj, message) => iteratorFunc<Lambda>(obj, message, (i, l) => i.Indexes(l)));
       registerIterMessage("zip(_<Collection>,_<Lambda>)",
          (obj, message) => iteratorFunc<IObject, Lambda>(obj, message, (i, c, l) => i.Zip((ICollection)c, l)));

@@ -507,6 +507,27 @@ public class Iterator : IObject, IIterator
       return KNil.NilValue;
    }
 
+   public IObject Index(Lambda predicate, bool back)
+   {
+      if (back)
+      {
+         IObject[] list = [.. List()];
+         for (var i = list.Length - 1; i >= 0; i--)
+         {
+            if (predicate.Invoke(list[i]).IsTrue)
+            {
+               return new Some((Int)i);
+            }
+         }
+
+         return KNil.NilValue;
+      }
+      else
+      {
+         return Index(predicate);
+      }
+   }
+
    public IObject Indexes(Lambda predicate)
    {
       var i = 0;

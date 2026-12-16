@@ -40,49 +40,51 @@ public class Field
             }
          }
 
-         if (typeConstraint.Comparisands[0] is OptionalClass { TypeConstraint: (true, var optionalTypeConstraint) })
+         switch (typeConstraint.Comparisands[0])
          {
-            var optionalType = optionalTypeConstraint.Comparisands[0];
-            switch (value)
+            case OptionalClass { TypeConstraint: (true, var optionalTypeConstraint) }:
             {
-               case Some some when some.TypeConstraint.Comparisands[0].AssignCompatible(optionalType):
-               case KNil:
-                  return (value, _typeConstraint);
-               default:
+               var optionalType = optionalTypeConstraint.Comparisands[0];
+               switch (value)
                {
-                  if (valueClass.AssignCompatible(optionalType))
+                  case Some some when some.TypeConstraint.Comparisands[0].AssignCompatible(optionalType):
+                  case KNil:
+                     return (value, _typeConstraint);
+                  default:
                   {
-                     return (new Some(value), _typeConstraint);
-                  }
-                  else
-                  {
-                     throw incompatibleClasses(value, typeConstraint.AsString);
+                     if (valueClass.AssignCompatible(optionalType))
+                     {
+                        return (new Some(value), _typeConstraint);
+                     }
+                     else
+                     {
+                        throw incompatibleClasses(value, typeConstraint.AsString);
+                     }
                   }
                }
             }
-         }
-
-         if (typeConstraint.Comparisands[0] is ResultClass { TypeConstraint: (true, var resultTypeConstraint) })
-         {
-            var resultType = resultTypeConstraint.Comparisands[0];
-            switch (value)
+            case ResultClass { TypeConstraint: (true, var resultTypeConstraint) }:
             {
-               case Success success when success.TypeConstraint.Comparisands[0].AssignCompatible(resultType):
-               case Failure:
-                  return (value, _typeConstraint);
-               default:
+               var resultType = resultTypeConstraint.Comparisands[0];
+               switch (value)
                {
-                  if (valueClass.AssignCompatible(resultType))
+                  case Success success when success.TypeConstraint.Comparisands[0].AssignCompatible(resultType):
+                  case Failure:
+                     return (value, _typeConstraint);
+                  default:
                   {
-                     return (new Success(value), _typeConstraint);
-                  }
-                  else if (Protocols.Protocols.Supports("PError", valueClass))
-                  {
-                     return (new Failure(value), _typeConstraint);
-                  }
-                  else
-                  {
-                     throw incompatibleClasses(value, typeConstraint.AsString);
+                     if (valueClass.AssignCompatible(resultType))
+                     {
+                        return (new Success(value), _typeConstraint);
+                     }
+                     else if (Protocols.Protocols.Supports("PError", valueClass))
+                     {
+                        return (new Failure(value), _typeConstraint);
+                     }
+                     else
+                     {
+                        throw incompatibleClasses(value, typeConstraint.AsString);
+                     }
                   }
                }
             }

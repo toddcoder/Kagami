@@ -93,6 +93,8 @@ public interface IIterator : IEquivalentClass
 
    IObject Index(Lambda predicate);
 
+   IObject Index(Lambda predicate, bool back);
+
    IObject Indexes(Lambda predicate);
 
    IObject Zip(ICollection collection);

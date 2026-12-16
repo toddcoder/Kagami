@@ -248,6 +248,8 @@ public class StreamingIterator(IIterator iterator) : IObject, IIterator
 
    public IObject Index(Lambda predicate) => terminate().Index(predicate);
 
+   public IObject Index(Lambda predicate, bool back) => terminate().Index(predicate, back);
+
    public IObject Indexes(Lambda predicate) => terminate().Indexes(predicate);
 
    public IObject Zip(ICollection collection) => copy(new StreamingZip(collection));
