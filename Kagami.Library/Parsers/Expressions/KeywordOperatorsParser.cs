@@ -133,7 +133,7 @@ public partial class KeywordOperatorsParser : SymbolParser
                case "downupto":
                   builder.Add(new RangeSymbol(false, true));
                   break;
-               case "by":
+               case "by" when !builder.Flags[ExpressionFlags.OmitRange]:
                   builder.Add(new SendBinaryMessageSymbol("by(_<Int>)", Precedence.Range));
                   break;
                case "Z":

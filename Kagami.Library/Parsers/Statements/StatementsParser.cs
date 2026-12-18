@@ -40,6 +40,7 @@ public class StatementsParser : MultiParser
          yield return new ForMatchParser();
          yield return new OldForParser();
          yield return new ForParser();
+         yield return new ForFromParser();
          yield return new RepeatParser();
          yield return new ExitContinueParser();
          yield return new AttemptHandlerParser();

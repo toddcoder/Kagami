@@ -1,0 +1,11 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+for x from 0.0 while x <= 10.0 step x + 1.0 {
+	println x
+}
+
+printline
+
+for x from 0.0 until x > 10.0 step x + 1.0 {
+	println x
+}
