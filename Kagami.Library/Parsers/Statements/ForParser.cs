@@ -14,6 +14,7 @@ public partial class ForParser : StatementParser
 
    public override Optional<Unit> ParseStatement(ParseState state, Token[] tokens)
    {
+      state.BeginTransaction();
       state.Colorize(tokens, Color.Whitespace, Color.Keyword, Color.Whitespace);
 
       var _result =
@@ -29,10 +30,12 @@ public partial class ForParser : StatementParser
       if (_result is (true, var (comparisand, source, block, possibleIfExpression, elseBlock, exitBlock)))
       {
          state.AddStatement(new For(comparisand, source, block, possibleIfExpression, elseBlock.Maybe(), exitBlock.Maybe()));
+         state.CommitTransaction();
          return unit;
       }
       else
       {
+         state.RollBackTransaction();
          return _result.Exception;
       }
    }

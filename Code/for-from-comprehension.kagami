@@ -1,0 +1,4 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+let ary = [(x, sin: math.sin(x)) for x from 0.0 while x <= 10.0 step x + 0.1]
+for (x, sin) in ary println x \ $f5.2, sin \ $f7.4

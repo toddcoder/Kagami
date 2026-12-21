@@ -1674,12 +1674,23 @@ public static class ParserFunctions
       }
    }
 
-   public static Optional<(Symbol, Expression, PossibleExpression)> getComprehensionBody(ParseState state) =>
+   public static Optional<ComprehensionBody> getComprehensionBody(ParseState state) =>
       from comparisand in getValue(state, ExpressionFlags.Comparisand | ExpressionFlags.OmitIn)
-      from scanned in state.Scan(@"^(\s+)(in)", Color.Whitespace, Color.Keyword)
+      from scanned in state.Scan(@"^(\s+)(in)\b", Color.Whitespace, Color.Keyword)
       from source in getExpression(state, ExpressionFlags.OmitIf | ExpressionFlags.OmitIn | ExpressionFlags.OmitComprehension)
       from ifExp in getIf(state)
-      select (comparisand, source, ifExp);
+      select new ComprehensionBody(comparisand, source, ifExp, "");
+
+   public static Optional<FromComprehensionBody> getFromComprehensionBody(ParseState state) =>
+      from comparisand in getValue(state, ExpressionFlags.Comparisand | ExpressionFlags.OmitIn)
+      from scanned in state.Scan(@"^(\s+)(from)\b", Color.Whitespace, Color.Keyword)
+      from seed in getExpression(state, ExpressionFlags.OmitIf | ExpressionFlags.OmitIn | ExpressionFlags.OmitComprehension | ExpressionFlags.OmitWhileUntil)
+      from whileUntil in state.Scan(@"^(\s+)(while|until)\b", 2, Color.Whitespace, Color.Keyword)
+      from condition in getExpression(state, ExpressionFlags.OmitIf | ExpressionFlags.OmitIn | ExpressionFlags.OmitComprehension)
+      from scanned2 in state.Scan(@"^(\s+)(step)\b", Color.Whitespace, Color.Keyword)
+      from increment in getExpression(state, ExpressionFlags.OmitIf | ExpressionFlags.OmitIn | ExpressionFlags.OmitComprehension)
+      from ifExp in getIf(state)
+      select new FromComprehensionBody(comparisand, seed, whileUntil, condition, increment, ifExp, "");
 
    public static Optional<PossibleExpression> getIf(ParseState state)
    {

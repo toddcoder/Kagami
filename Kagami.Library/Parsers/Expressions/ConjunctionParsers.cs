@@ -15,6 +15,7 @@ public class ConjunctionParsers(ExpressionBuilder builder) : MultiParser
          if (!builder.Flags[ExpressionFlags.OmitComprehension])
          {
             yield return new ComprehensionParser(builder);
+            yield return new FromComprehensionParser(builder);
          }
 
          if (!builder.Flags[ExpressionFlags.OmitAnd])

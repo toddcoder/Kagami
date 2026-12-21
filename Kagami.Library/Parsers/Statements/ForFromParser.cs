@@ -15,7 +15,6 @@ public partial class ForFromParser : StatementParser
    public override Optional<Unit> ParseStatement(ParseState state, Token[] tokens)
    {
       state.BeginTransaction();
-
       state.Colorize(tokens, Color.Whitespace, Color.Keyword, Color.Whitespace);
 
       var _result =

@@ -19,20 +19,22 @@ public partial class ComprehensionParser : SymbolParser
 
    public override Optional<Unit> Parse(ParseState state, Token[] tokens, ExpressionBuilder builder)
    {
+      state.BeginTransaction();
       state.Colorize(tokens, Color.Whitespace, Color.Keyword);
       var _expression = builder.ToExpression();
       if (_expression is (true, var expression))
       {
-         List<(Symbol, Expression, PossibleExpression, string)> comprehensions = [];
+         List<ComprehensionBody> comprehensions = [];
 
          var _comprehensionBody = getComprehensionBody(state);
-         if (_comprehensionBody is (true, var (comparisand, innerSource, possibleExpression)))
+         if (_comprehensionBody is (true, var comprehensionBody))
          {
-            var image = $"for {comparisand} in {innerSource}";
-            comprehensions.Add((comparisand, innerSource, possibleExpression, image));
+            var image = $"for {comprehensionBody.Comparisand} in {comprehensionBody.Source}";
+            comprehensions.Add(comprehensionBody with { Image = image });
          }
          else
          {
+            state.RollBackTransaction();
             return _comprehensionBody.Exception;
          }
 
@@ -45,6 +47,7 @@ public partial class ComprehensionParser : SymbolParser
             }
             else if (_scan.Exception is (true, var exception))
             {
+               state.RollBackTransaction();
                return exception;
             }
             else
@@ -53,7 +56,7 @@ public partial class ComprehensionParser : SymbolParser
             }
          }
 
-         Stack<(Symbol, Expression, PossibleExpression, string)> stack = [];
+         Stack<ComprehensionBody> stack = [];
          foreach (var item in comprehensions)
          {
             stack.Push(item);
@@ -63,33 +66,34 @@ public partial class ComprehensionParser : SymbolParser
          var images = new StringBuilder();
          if (stack.Count > 0)
          {
-            var (symbol, source, expression1, image) = stack.Pop();
-            images.Append(image);
+            comprehensionBody = stack.Pop();
+            images.Append(comprehensionBody.Image);
             var yieldStatement = new Yield(expression);
             var block = new Block(yieldStatement);
-            if (expression1.Maybe is (true, var boolean))
+            if (comprehensionBody.IfExpression.Maybe is (true, var boolean))
             {
                block = new Block(new If(boolean, block));
             }
 
-            forStatement = new For(symbol, source, block, new PossibleIfExpression.None());
+            forStatement = new For(comprehensionBody.Comparisand, comprehensionBody.Source, block, new PossibleIfExpression.None());
          }
          else
          {
+            state.RollBackTransaction();
             return nil;
          }
 
          while (stack.Count > 0)
          {
-            var (symbol, source, expression2, image) = stack.Pop();
-            images.Append(image);
+            comprehensionBody = stack.Pop();
+            images.Append(comprehensionBody.Image);
             var block = new Block(forStatement);
-            if (expression2.Maybe is (true, var boolean))
+            if (comprehensionBody.IfExpression.Maybe is (true, var boolean))
             {
                block = new Block(new If(boolean, block));
             }
 
-            forStatement = new For(symbol, source, block, new PossibleIfExpression.None());
+            forStatement = new For(comprehensionBody.Comparisand, comprehensionBody.Source, block, new PossibleIfExpression.None());
          }
 
          builder.Clear();
@@ -105,10 +109,12 @@ public partial class ComprehensionParser : SymbolParser
 
          builder.Add(new ComprehensionSymbol(new Block(statements), images.ToString()));
 
+         state.CommitTransaction();
          return unit;
       }
       else
       {
+         state.RollBackTransaction();
          return _expression.Exception;
       }
    }
