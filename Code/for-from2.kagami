@@ -1,0 +1,6 @@
+﻿#pragma ALLOW_PRINT_STATEMENT true
+
+var maximum = 10
+for i from 1 while i <= 20 and i <= maximum step i + 1 if i %% 2 {
+	println i
+}

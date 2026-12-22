@@ -16,6 +16,11 @@ public class Field
 
       if (_typeConstraint is (true, var typeConstraint and not ProtocolConstraint))
       {
+         if (typeConstraint is SubtypeConstraint)
+         {
+            return fail("Subtype constraints are not supported");
+         }
+
          if (typeConstraint.Comparisands[0] is TupleClass { TypeConstraint: (true, var tupleTypeConstraint) } &&
              value is KTuple { TypeConstraint: (true, var valueTypeConstraint) })
          {

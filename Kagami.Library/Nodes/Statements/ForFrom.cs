@@ -89,6 +89,8 @@ public class ForFrom(Expression comparisand, Expression seed, string whileUntil,
 
       block.Generate(builder);
 
+      builder.Label(failedIfLabel);
+
       increment.Generate(builder);
       builder.AssignField(current, false);
 
@@ -96,8 +98,6 @@ public class ForFrom(Expression comparisand, Expression seed, string whileUntil,
       {
          builder.GoTo(skippedLabel);
       }
-
-      builder.Label(failedIfLabel);
 
       if (_elseBlock is (true, var elseBlock2))
       {
