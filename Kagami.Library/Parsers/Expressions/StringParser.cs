@@ -154,21 +154,6 @@ public partial class StringParser : SymbolParser
                      hexText.Append(ch);
                      if (hexText.Length == 4)
                      {
-                        /*hex = false;
-                        var _matchedChar = fromHex(hexText.ToString());
-                        if (_matchedChar is (true, var matchedChar))
-                        {
-                           text.Append(matchedChar);
-                        }
-                        else if (_matchedChar.Exception is (true, var exception))
-                        {
-                           return exception;
-                        }
-
-                        if (ch == 96)
-                        {
-                           text.Append(ch);
-                        }*/
                         var _result = stopHex(ch);
                         if (!_result)
                         {
@@ -178,21 +163,6 @@ public partial class StringParser : SymbolParser
                   }
                   else
                   {
-                     /*hex = false;
-                     var _matchedChar = fromHex(hexText.ToString());
-                     if (_matchedChar is (true, var matchedChar))
-                     {
-                        text.Append(matchedChar);
-                     }
-                     else if (_matchedChar.Exception is (true, var exception))
-                     {
-                        return exception;
-                     }
-
-                     if (ch == 96)
-                     {
-                        text.Append(ch);
-                     }*/
                      var _result = stopHex(ch);
                      if (!_result)
                      {

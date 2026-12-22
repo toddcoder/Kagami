@@ -28,6 +28,8 @@ public partial class MultilineStringParser : SymbolParser
       var escaped = false;
       var hex = false;
       var hexText = new StringBuilder();
+      var index = state.Index;
+      var length = 0;
 
       while (state.More && !state.CurrentSource.IsMatch("^ (/r /n | /r | /n) [dquote]3"))
       {
@@ -131,12 +133,15 @@ public partial class MultilineStringParser : SymbolParser
                break;
          }
 
+         length++;
          state.Move(1);
       }
 
-      var _scan = state.Scan(@"^(\r\n|\r|\n)([""]{3})", Color.Whitespace, Color.String);
+      var _scan = state.Scan(@"^(\r\n|\r|\n)([""]{3})");
       if (_scan)
       {
+         state.AddToken(index, length, Color.String);
+         state.Scan(@"^(\r\n|\r|\n)([""]{3})", Color.Whitespace, Color.String);
          if (hex)
          {
             var _fromHex2 = fromHex(hexText.ToString());
